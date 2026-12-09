@@ -2,7 +2,6 @@
 *   @brief Définiit les constants afin d'éviter 
 *   les nombres magiques
 */
-
 #pragma once
 
 enum{
@@ -18,7 +17,7 @@ enum{
     MAX_LONGUEUR_MOT = 100,
     /** @brief Longueur minimal d'un mot qui est en jeu*/
     MIN_LONGUEUR_MOT = 3
-}
+};
 /** @brief Saisie d'un joueur pour abondonner la manche.*/
 const char SAISIE_ABONDONNER = '!';
 /** @brief Saisie d'un joueur pour demander au joueur préecéedent le
