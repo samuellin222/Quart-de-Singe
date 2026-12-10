@@ -16,7 +16,11 @@ enum{
     /** @brief Longueur maximal d'un mot qui est en jeu*/
     MAX_LONGUEUR_MOT = 100,
     /** @brief Longueur minimal d'un mot qui est en jeu*/
-    MIN_LONGUEUR_MOT = 3
+    MIN_LONGUEUR_MOT = 3,
+    /** @brief Nombre maximal de lettres dans l'alphabet.*/
+    MAX_ALPHABET = 26,
+    /** @brief Longueur maximal du nom d'un joueur.*/
+    MAX_NOM_JOUEUR = 20
 };
 /** @brief Saisie d'un joueur pour abondonner la manche.*/
 const char SAISIE_ABONDONNER = '!';

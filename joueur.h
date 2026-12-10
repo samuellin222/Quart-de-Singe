@@ -1,6 +1,7 @@
 /** @file joueur.h
 *   @brief Définiit la structure qui représente un joueur
 */
+#include "constants.h"
 #pragma once
 
 /** @brief Type d'un joueur */
@@ -11,7 +12,7 @@ typedef enum{
 
 /** @brief Structure qui représente un joueur */
 typedef struct{
-    char nom[20];/// Nom du joueur
+    char nom[MAX_NOM_JOUEUR];/// Nom du joueur
     TypeJoueur type;/// Type du joueur
     int quart; /// Nombre de quart de singe du joueur
 } Joueur;
