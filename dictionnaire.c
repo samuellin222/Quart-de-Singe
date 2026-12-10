@@ -10,10 +10,12 @@
 void initDictionnaire(Dictionnaire* dico, const char* nom_fichier){
     FILE* fichier = fopen(nom_fichier, "r");
     assert(fichier != NULL);
-
+    printf("Fichier %s ouvert avec succès.\n", nom_fichier);
+    // Initialisation de chaque tautogramme dans le dictionnaire
     for(int i = 0; i < MAX_ALPHABET; i++){
         initTautogramme(dico, fichier, i + 'A');
     }
+
     fclose(fichier);
 }
 static void initTautogramme(Dictionnaire* dico, FILE* fichier, const char lettre){

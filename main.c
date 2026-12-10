@@ -5,7 +5,8 @@
 #include "dictionnaire.h"
 
 int main() {
+    printf("Initialisation du dictionnaire...\n");
     Dictionnaire dico;
-    initDictionnaire(&dico, "mots.txt");
+    initDictionnaire(&dico, "fic_dico.txt");
     return 0;
 }
