@@ -22,8 +22,12 @@ enum{
     /** @brief Longueur maximal du nom d'un joueur.*/
     MAX_NOM_JOUEUR = 20
 };
-/** @brief Saisie d'un joueur pour abondonner la manche.*/
-const char SAISIE_ABONDONNER = '!';
-/** @brief Saisie d'un joueur pour demander au joueur préecéedent le
-*   mot auquel il pense.*/
-const char SAISIE_DEMANDER = '?';
+
+
+enum {
+    /** @brief Saisie d'un joueur pour abondonner la manche.*/
+    SAISIE_ABONDONNER = '!',
+    /** @brief Saisie d'un joueur pour demander au joueur précéedent le
+    *   mot auquel il pense.*/
+    SAISIE_DEMANDER = '?'
+};
