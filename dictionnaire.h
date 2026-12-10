@@ -3,17 +3,16 @@
 */
 #pragma once
 
-/** @brief Structure qui représente un dictionnaire de mots 
-* où chaque ligne contient des mots ayant le même nombre de caractères.
-* ListeMots désigne une liste de mots avec le même nombre de caractères.*/
+/** @brief Structure qui représente un dictionnaire de mots.
+*   Les mots sont organisés par un tableau de tautogrammes. */
 typedef struct {
-    ListeMots** liste; /// Tableau de ListeMots
-    int nb_lignes; /// Nombre de lignes dans le tableau de mots
+    Tautogramme** tab_; /// Tableau de Tautogramme
+    int nb_lignes; /// Nombre de Tautogramme dans le tableau de Tautogramme
 } Dictionnaire;
 
-/** @brief Structure qui représente une liste de mots qui ont le même nombre de caractères.*/
+/** @brief Structure qui regroupe des mots qui commencent par la même lettre.*/
 typedef struct {
-    char** mots; /// Tableau de mots
+    char** tab; /// Tableau de mots
     int nb_caractères; /// Nombre de caractères pour chaque mot dans le tableau de mots
     int nb_mots; /// Nombre de mots dans le tableau de mots
-} ListeMots;
+} Tautogramme;
