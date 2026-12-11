@@ -7,6 +7,6 @@
 int main() {
     printf("Initialisation du dictionnaire...\n");
     Dictionnaire dico;
-    initDictionnaire(&dico, "fic_dico.txt");
+    initDictionnaire(&dico, "../fic_dico.txt");
     return 0;
 }

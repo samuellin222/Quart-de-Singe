@@ -13,7 +13,9 @@ typedef struct {
 /** @brief Structure qui représente un dictionnaire de mots.
 *   Les mots sont organisés par un tableau de tautogrammes. */
 typedef struct {
-    Tautogramme tab[MAX_ALPHABET]; /// Tableau de Tautogramme
+    Tautogramme tauto[MAX_ALPHABET]; /// Tableau de Tautogramme
+    int index_tauto;
+    int index_mot;
 } Dictionnaire;
 
 

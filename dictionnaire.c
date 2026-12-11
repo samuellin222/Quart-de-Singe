@@ -23,17 +23,29 @@ static void initTautogramme(Dictionnaire* dico, FILE* fichier, const char lettre
 
     int compteur = 0; // Compteur pour le nombre de mots commençant par la lettre donnée.
     long position; // Variable pour stocker la position actuelle du fichier. On utilise long car le fichier peut être très grand.
+    int capacite = 4;
+    int idx = lettre - 'A';
 
-    dico->tab[lettre - 'A'].tab = malloc(sizeof(char*)); 
+    char** mots = malloc((size_t)capacite * sizeof(char*));
+    assert(mots != NULL);
 
+    // On enregistre tout les mots commençant par la lettre donnée.
     while (1) {
         position = ftell(fichier); // Enregistre la position actuelle du fichier.
+        assert(position != -1L);
 
         // Si on arrive à la fin du fichier, on sort de la boucle.
         if (fscanf(fichier, "%s", mot) != 1) {
             break;
         }
-        // Si le mot ne commence pas par la lettre donnée : 
+
+        // On ne choisit pas les mots en sous de MAX_LONGUEUR_MOT de lettres :
+        // - Si le mot est en sous, on saute l'étape de l'enregistrement de ce mot
+        if (strlen(mot) < MAX_LONGUEUR_MOT) {
+            continue;
+        }
+
+        // Si le mot ne commence pas par la lettre donnée :
         // - on remet le curseur à la position précédente
         // - on sort de la boucle.
         if (mot[0] != lettre) {
@@ -41,11 +53,24 @@ static void initTautogramme(Dictionnaire* dico, FILE* fichier, const char lettre
             break;
         }
 
-        compteur++;
+        // Si le nombre de mots qui vont être stockés :
+        // - on fait une réallocation de l'espace mémoire pour le tableau de tautogramme
+        if (compteur == capacite) {
+            int nouvelle_capacite = capacite * 2;
+            char** temp = realloc(mots, (size_t)nouvelle_capacite * sizeof(char*));
+            assert(temp != NULL);
+            mots = temp;
+            capacite = nouvelle_capacite;
+        }
+        // Allocation "sécurisé"
+        mots[compteur] = malloc(strlen(mot) + 1);
+        assert(mots[compteur] != NULL);
+        strcpy(mots[compteur], mot);
 
-        dico->tab[lettre - 'A'].tab = realloc(dico->tab[lettre - 'A'].tab, compteur * sizeof(char*)); 
-        dico->tab[lettre - 'A'].tab[compteur - 1] = malloc(strlen(mot) + 1);
-        strcpy(dico->tab[lettre - 'A'].tab[compteur - 1], mot);
+        compteur++;
     }
-    dico->tab[lettre - 'A'].nb_mots = compteur;
+
+    dico->tauto[idx].tab = mots;
+    dico->tauto[idx].nb_mots = compteur;
 }
+void chercherMot(const Dictionnaire* dico, char* debut_mot){}
