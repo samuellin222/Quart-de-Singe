@@ -73,4 +73,4 @@ static void initTautogramme(Dictionnaire* dico, FILE* fichier, const char lettre
     dico->tauto[idx].tab = mots;
     dico->tauto[idx].nb_mots = compteur;
 }
-void chercherMot(const Dictionnaire* dico, char* debut_mot){}
+//void chercherMot(const Dictionnaire* dico, char* debut_mot){}
