@@ -6,13 +6,14 @@
 
 /** @brief Type d'un joueur */
 typedef enum{
-    HUMAIN, /// Type d'un joueur humain
-    ORDINATEUR /// Type d'un joueur ordinateur
-}TypeJoueur;
+    H, /// Type d'un joueur humain
+    R /// Type d'un joueur robot
+}Type;
 
 /** @brief Structure qui représente un joueur */
 typedef struct{
     char nom[MAX_NOM_JOUEUR];/// Nom du joueur
-    TypeJoueur type;/// Type du joueur
-    int quart; /// Nombre de quart de singe du joueur
+    Type type;/// Type du joueur
+    int numero;
+    float quart; /// Nombre de quart de singe du joueur
 } Joueur;
