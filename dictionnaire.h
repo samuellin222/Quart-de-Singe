@@ -33,3 +33,27 @@ void initDictionnaire(Dictionnaire* dico, const char* nom_fichier);
 *   @return Le nombre de mots dans le fichier texte qui commencent par la lettre donnée.
 */
 static void initTautogramme(Dictionnaire* dico, FILE* fichier, const char lettre);
+
+/** @brief Cherche et affiche tous les mots dans le dictionnaire qui commencent par un préfixe donné.
+*   @param dico Pointeur vers le dictionnaire.
+*   @param debut_mot Préfixe des mots à chercher.
+*   @pre Le dictionnaire doit être initialisé.
+*   @post Tous les mots du dictionnaire qui commencent par le préfixe donné sont affichés.
+*/
+void chercherMotsPossibles(Dictionnaire* dico, char* debut_mot);
+
+/** @brief Trouve l'index du premier mot dans le dictionnaire qui commence par un préfixe donné.
+*   @param dico Pointeur vers le dictionnaire.
+*   @param debut_mot Préfixe des mots à chercher.
+*   @return L'index du premier mot dans le dictionnaire qui commence par le préfixe donné.
+*   @pre Le dictionnaire doit être initialisé.
+*/
+static int indexMot(const Dictionnaire* dico, const char* debut_mot);
+
+/** @brief Vérifie si un mot donné est présent dans le dictionnaire.
+*   @param dico Pointeur vers le dictionnaire.
+*   @param mot Mot à vérifier.
+*   @return 1 si le mot est présent dans le dictionnaire, 0 sinon.
+*   @pre Le dictionnaire doit être initialisé.
+*/
+static int estMotDansLeDico(Dictionnaire* dico, const char* mot);

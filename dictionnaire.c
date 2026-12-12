@@ -15,7 +15,9 @@ void initDictionnaire(Dictionnaire* dico, const char* nom_fichier){
     for(int i = 0; i < MAX_ALPHABET; i++){
         initTautogramme(dico, fichier, i + 'A');
     }
-
+    // Initialisation des index
+    dico->index_tauto = 0;
+    dico->index_mot = 0;
     fclose(fichier);
 }
 static void initTautogramme(Dictionnaire* dico, FILE* fichier, const char lettre){
@@ -41,7 +43,7 @@ static void initTautogramme(Dictionnaire* dico, FILE* fichier, const char lettre
 
         // On ne choisit pas les mots en sous de MAX_LONGUEUR_MOT de lettres :
         // - Si le mot est en sous, on saute l'étape de l'enregistrement de ce mot
-        if (strlen(mot) < MAX_LONGUEUR_MOT) {
+        if (strlen(mot) < MIN_LONGUEUR_MOT) {
             continue;
         }
 
@@ -74,14 +76,60 @@ static void initTautogramme(Dictionnaire* dico, FILE* fichier, const char lettre
     dico->tauto[idx].nb_mots = compteur;
 }
 void chercherMotsPossibles(Dictionnaire* dico, char* debut_mot) {
-    int t = dico->index_tauto;
+
+    // On récupère le tautogramme correspondant à la première lettre.
+    int t = debut_mot[0] - 'A';
+    if (t < 0 || t >= MAX_ALPHABET) {
+        return;
+    }
+    dico->index_tauto = t;
+
+    // On recherche le premier mot pouvant correspondre.
+    dico->index_mot = indexMot(dico, debut_mot);
+
     int m = dico->index_mot;
-    dico->index_mot= indexMot(dico, debut_mot);
+    int nb = dico->tauto[t].nb_mots;
+
+    int longueur = strlen(debut_mot);
+    int compteur = 0;
+
+    // On parcourt les mots à partir du premier candidat.
+    while (m < nb &&
+           strncmp(dico->tauto[t].tab[m], debut_mot, longueur) == 0) {
+
+        printf("%s\n", dico->tauto[t].tab[m]);
+
+        compteur++;
+        m++;
+           }
+
+    if (compteur == 0) {
+        printf("Aucun mot trouvé.\n");
+    }
 }
-static int indexMot(const Dictionnaire* dico, char* debut_mot) {
+static int estMotDansLeDico(Dictionnaire* dico, const char* mot) {
+    dico->index_mot = indexMot(dico, mot);
+
     int t = dico->index_tauto;
     int m = dico->index_mot;
-    while (strcmp(dico->tauto[t].tab[m], debut_mot) < 0) {
+    int nb = dico->tauto[t].nb_mots;
+
+    // au cas où l'index du mot dépasse le nombre de mots dans le tautogramme, on retourne 0
+    if (m >= nb) {
+        return 0;
+    }
+
+    // On compare le mot à l'index trouvé avec le mot recherché.
+    // Si le mot à l'index est égal au mot recherché, on retourne 1, sinon on retourne 0.
+    return strcmp(dico->tauto[t].tab[m], mot) == 0;
+}
+static int indexMot(const Dictionnaire* dico, const char* debut_mot) {
+    int t = dico->index_tauto;
+    int m = dico->index_mot;
+    int nb = dico->tauto[t].nb_mots ;
+
+    while (m < nb && strcmp(dico->tauto[t].tab[m], debut_mot) < 0) {
         ++m;
     }
+    return m;
 }

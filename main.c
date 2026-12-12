@@ -4,9 +4,20 @@
 
 #include "dictionnaire.h"
 
-int main() {
+
+int main(void) {
     printf("Initialisation du dictionnaire...\n");
+
     Dictionnaire dico;
     initDictionnaire(&dico, "../fic_dico.txt");
+
+    char debut_mot[MAX_LONGUEUR_MOT];
+
+    printf("\nEntrez le début d'un mot : ");
+    scanf("%99s", debut_mot);
+
+    printf("\nMots trouvés :\n");
+    chercherMotsPossibles(&dico, debut_mot);
+
     return 0;
 }
