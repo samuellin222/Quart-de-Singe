@@ -73,4 +73,15 @@ static void initTautogramme(Dictionnaire* dico, FILE* fichier, const char lettre
     dico->tauto[idx].tab = mots;
     dico->tauto[idx].nb_mots = compteur;
 }
-//void chercherMot(const Dictionnaire* dico, char* debut_mot){}
+void chercherMotsPossibles(Dictionnaire* dico, char* debut_mot) {
+    int t = dico->index_tauto;
+    int m = dico->index_mot;
+    dico->index_mot= indexMot(dico, debut_mot);
+}
+static int indexMot(const Dictionnaire* dico, char* debut_mot) {
+    int t = dico->index_tauto;
+    int m = dico->index_mot;
+    while (strcmp(dico->tauto[t].tab[m], debut_mot) < 0) {
+        ++m;
+    }
+}
