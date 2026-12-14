@@ -17,3 +17,4 @@ typedef struct{
     int numero;
     float quart; /// Nombre de quart de singe du joueur
 } Joueur;
+

@@ -3,6 +3,7 @@ project(Quart_de_Singe C)
 
 set(CMAKE_C_STANDARD 11)
 
+
 include_directories(.)
 
 add_executable(Quart_de_Singe
@@ -13,4 +14,4 @@ add_executable(Quart_de_Singe
         main.c
         manche.h
         Partie.h
-        Partie.h)
+        Partie.c)

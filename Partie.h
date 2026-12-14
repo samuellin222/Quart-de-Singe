@@ -2,6 +2,9 @@
 #include <stdlib.h>
 #include <string.h>
 
+#pragma once
+#pragma warning(disable:4996)
+
 #include "constants.h"
 #include "joueur.h"
 #include "manche.h"
@@ -15,5 +18,6 @@ typedef struct {
     int nb_joueurs;
     Joueur joueurs[MAX_JOUEURS];
     Statut statut;
-    Manche manche;
-};
+}Partie;
+
+void initPartie(char * arg[]);

@@ -107,7 +107,7 @@ void chercherMotsPossibles(Dictionnaire* dico, char* debut_mot) {
         printf("Aucun mot trouvé.\n");
     }
 }
-static int estMotDansLeDico(Dictionnaire* dico, const char* mot) {
+static int motExisteDansLeDico(Dictionnaire* dico, const char* mot) {
     dico->index_mot = indexMot(dico, mot);
 
     int t = dico->index_tauto;

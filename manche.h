@@ -7,9 +7,9 @@
 
 #include "constants.h"
 #include "joueur.h"
-#include "dictionary.h"
+#include "dictionnaire.h"
 
 typedef struct {
     char mot[MAX_LONGUEUR_MOT];
-    int tour = 1;
+    int tour;
 }Manche;
