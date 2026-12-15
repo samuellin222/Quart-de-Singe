@@ -20,14 +20,16 @@ void initPartie(char *argv[], Partie* partie) {
     }
 }
 
-void initManche(Partie* partie) {
+void initManche(Partie* partie, const Dictionnaire* dico) {
     partie->manche_actuelle.tour = 0;
     partie->manche_actuelle.longueur_mot = 0;
     partie->manche_actuelle.mot[0] = '\0';
+
+    dico->index_mot = 0;
 }
 
 void jouerManche(Partie* partie, const Dictionnaire* dico) {
-    initManche(partie);
+    initManche(partie,dico);
     int* tour_actuel = &partie->manche_actuelle.tour;
     int* longueur = &partie->manche_actuelle.longueur_mot;
     while (1) {

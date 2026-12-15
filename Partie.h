@@ -24,6 +24,6 @@ typedef struct {
 /** @brief Initialiser la partie */
 void initPartie(char * arg[],  Partie* partie);
 /** @brief Commencer une manche */
-void initManche(Partie* partie);
+void initManche(Partie* partie, const Dictionnaire* dico);
 /** @brief Manche */
 void jouerManche(Partie* partie, const Dictionnaire* dico);
