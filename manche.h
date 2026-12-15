@@ -11,5 +11,6 @@
 
 typedef struct {
     char mot[MAX_LONGUEUR_MOT];
+    int longueur_mot;
     int tour;
 }Manche;

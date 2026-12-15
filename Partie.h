@@ -18,6 +18,12 @@ typedef struct {
     int nb_joueurs;
     Joueur joueurs[MAX_JOUEURS];
     Statut statut;
+    Manche manche_actuelle;
 }Partie;
 
-void initPartie(char * arg[]);
+/** @brief Initialiser la partie */
+void initPartie(char * arg[],  Partie* partie);
+/** @brief Commencer une manche */
+void initManche(Partie* partie);
+/** @brief Manche */
+void jouerManche(Partie* partie, const Dictionnaire* dico);

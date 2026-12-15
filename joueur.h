@@ -12,9 +12,11 @@ typedef enum{
 
 /** @brief Structure qui représente un joueur */
 typedef struct{
-    char nom[MAX_NOM_JOUEUR];/// Nom du joueur
     Type type;/// Type du joueur
     int numero;
     float quart; /// Nombre de quart de singe du joueur
 } Joueur;
 
+char* choixHumain(Joueur* joueur, const char[MAX_LONGUEUR_MOT]);
+
+char* choixRobot(Joueur* joueur, const char[MAX_LONGUEUR_MOT]);

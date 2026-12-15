@@ -56,4 +56,6 @@ static int indexMot(const Dictionnaire* dico, const char* debut_mot);
 *   @return 1 si le mot est présent dans le dictionnaire, 0 sinon.
 *   @pre Le dictionnaire doit être initialisé.
 */
-static int motExisteDansLeDico(Dictionnaire* dico, const char* mot);
+int motExisteDansLeDico(Dictionnaire* dico, const char* mot);
+
+static int index_tauto(const char *debut_mot);

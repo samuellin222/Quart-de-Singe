@@ -21,7 +21,7 @@ static int est_sequence_valide(const char *arg) {
 
 static void main_valide(int argc, char *argv[]) {
     if (argc < 2) {
-        fprintf(stderr, "Usage: %s <sequence H/R>\n", (argc > 0 && argv[0]) ? argv[0] : "Quart_de_Singe");
+        fprintf(stderr, "Il manque un parametre!\n");
         fprintf(stderr, "Exemple: Quart_de_Singe.exe HRHR\n");
         exit(EXIT_FAILURE);
     }
@@ -47,12 +47,16 @@ int main(int argc, char *argv[]) {
 
     char *sequence = argv[1];
     int nb_joueurs = strlen(sequence);
-    initPartie(argv);
-
-    printf("Initialisation du dictionnaire...\n");
 
     Dictionnaire dico;
     initDictionnaire(&dico, "../fic_dico.txt");
+    Partie partie;
+    initPartie(argv,  &partie);
+    jouerManche(&partie, &dico);
+
+
+    // Test Dictionnaire
+    printf("Initialisation du dictionnaire...\n");
 
     char debut_mot[MAX_LONGUEUR_MOT];
 

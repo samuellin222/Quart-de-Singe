@@ -75,19 +75,17 @@ static void initTautogramme(Dictionnaire* dico, FILE* fichier, const char lettre
     dico->tauto[idx].tab = mots;
     dico->tauto[idx].nb_mots = compteur;
 }
+
 void chercherMotsPossibles(Dictionnaire* dico, char* debut_mot) {
 
     // On récupère le tautogramme correspondant à la première lettre.
-    int t = debut_mot[0] - 'A';
-    if (t < 0 || t >= MAX_ALPHABET) {
-        return;
-    }
-    dico->index_tauto = t;
+    dico->index_tauto = index_tauto(debut_mot);
+    int t = dico->index_tauto;
 
     // On recherche le premier mot pouvant correspondre.
     dico->index_mot = indexMot(dico, debut_mot);
-
     int m = dico->index_mot;
+
     int nb = dico->tauto[t].nb_mots;
 
     int longueur = strlen(debut_mot);
@@ -107,10 +105,14 @@ void chercherMotsPossibles(Dictionnaire* dico, char* debut_mot) {
         printf("Aucun mot trouvé.\n");
     }
 }
-static int motExisteDansLeDico(Dictionnaire* dico, const char* mot) {
+int motExisteDansLeDico(Dictionnaire* dico, const char* mot) {
+
+    // On récupère le tautogramme correspondant à la première lettre.
+    dico->index_tauto = index_tauto(mot);
+    int t = dico->index_tauto;
+
     dico->index_mot = indexMot(dico, mot);
 
-    int t = dico->index_tauto;
     int m = dico->index_mot;
     int nb = dico->tauto[t].nb_mots;
 
@@ -132,4 +134,11 @@ static int indexMot(const Dictionnaire* dico, const char* debut_mot) {
         ++m;
     }
     return m;
+}
+static int index_tauto(const char* debut_mot) {
+    int t = debut_mot[0] - 'A';
+    if (t < 0 || t >= MAX_ALPHABET) {
+        exit(1);
+    }
+    return t;
 }
