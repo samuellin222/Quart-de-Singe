@@ -1,22 +1,17 @@
 /** @file joueur.h
-*   @brief Définiit la structure qui représente un joueur
-*/
-#include "constants.h"
+*  @brief Définit la structure qui représente un joueur.
+ */
 #pragma once
 
-/** @brief Type d'un joueur */
-typedef enum{
-    H, /// Type d'un joueur humain
-    R /// Type d'un joueur robot
-}Type;
+/** @brief Nature d'un joueur. */
+typedef enum {
+    HUMAIN, ///< Joueur humain (ses choix sont saisis au clavier).
+    ROBOT   ///< Joueur robot (il joue automatiquement).
+} Type;
 
-/** @brief Structure qui représente un joueur */
-typedef struct{
-    Type type;/// Type du joueur
-    int numero;
-    float quart; /// Nombre de quart de singe du joueur
+/** @brief Représente un joueur. */
+typedef struct {
+    Type type;    ///< Nature du joueur.
+    int numero;   ///< Numéro d'ordre du joueur (à partir de 1), tel qu'il est affiché.
+    float quart;  ///< Quarts de singe récoltés (0.25 par quart : 0, 0.25, 0.5, ...).
 } Joueur;
-
-char* choixHumain(Joueur* joueur, const char[MAX_LONGUEUR_MOT]);
-
-char* choixRobot(Joueur* joueur, const char[MAX_LONGUEUR_MOT]);

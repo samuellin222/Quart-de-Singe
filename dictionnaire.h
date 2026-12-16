@@ -1,61 +1,51 @@
 /** @file dictionnaire.h
-*   @brief Définiit la structure qui représente un dictionnaire de mots
-*/
-#include "constants.h"
+*  @brief Dictionnaire de mots chargé en mémoire et recherche d'un mot.
+ */
 #pragma once
 
-/** @brief Structure qui regroupe des mots qui commencent par la même lettre.*/
+/**
+ * @brief Représente un dictionnaire de mots (en majuscules, triés par ordre alphabétique).
+ */
 typedef struct {
-    char** tab; /// Tableau de mots
-    int nb_mots; /// Nombre de mots dans le tableau tab
-} Tautogramme;
-
-/** @brief Structure qui représente un dictionnaire de mots.
-*   Les mots sont organisés par un tableau de tautogrammes. */
-typedef struct {
-    Tautogramme tauto[MAX_ALPHABET]; /// Tableau de Tautogramme
-    int index_tauto;
-    int index_mot;
+    char** mots;  ///< Tableau (alloué dynamiquement) des mots, dans l'ordre du fichier.
+    int nb_mots;  ///< Nombre de mots stockés dans le tableau.
 } Dictionnaire;
 
+/**
+ * @brief Charge en mémoire les mots d'un fichier texte. Seuls les mots d'au moins
+ * MIN_LONGUEUR_MOT lettres sont conservés.
+ * @param[out] d Le dictionnaire à remplir.
+ * @param[in] fichier Le nom du fichier (un mot par ligne, en majuscules,
+ * trié par ordre alphabétique).
+ * @return 1 si le chargement a réussi, 0 sinon (fichier introuvable ou mémoire insuffisante).
+ *         En cas d'échec, le dictionnaire ne doit pas être utilisé.
+ * @post De la mémoire est allouée dynamiquement : elle doit être libérée par
+ *       libererDictionnaire.
+ */
+int chargerDictionnaire(Dictionnaire* d, const char* fichier);
 
-/** @brief Initialise un dictionnaire de mots à partir d'un fichier texte.
-*   @param dico Pointeur vers le dictionnaire à initialiser.
-*   @param nom_fichier Nom du fichier texte contenant les mots.
-*   @pre Le fichier texte doit exister et être lisible.
-*   @post Le dictionnaire est rempli avec les mots du fichier texte.
-*/
-void initDictionnaire(Dictionnaire* dico, const char* nom_fichier);
+/**
+ * @brief Libère la mémoire occupée par un dictionnaire.
+ * @param[in,out] d Le dictionnaire.
+ * @post Le dictionnaire est vide et ne doit plus être employé sans être rechargé.
+ */
+void libererDictionnaire(Dictionnaire* d);
 
-/** @brief Compte le nombre de mots dans un fichier texte qui commencent par une lettre donnée.
-*   @param fichier Pointeur vers le fichier texte.
-*   @param lettre Lettre par laquelle les mots doivent commencer.
-*   @return Le nombre de mots dans le fichier texte qui commencent par la lettre donnée.
-*/
-static void initTautogramme(Dictionnaire* dico, FILE* fichier, const char lettre);
+/**
+ * @brief Indique si un mot appartient au dictionnaire (recherche dichotomique).
+ * @param[in] d Le dictionnaire.
+ * @param[in] mot Le mot recherché, en majuscules.
+ * @return 1 si le mot existe, 0 sinon.
+ * @pre Le dictionnaire a été chargé et ses mots sont triés par ordre alphabétique.
+ */
+int existeDictionnaire(const Dictionnaire* d, const char* mot);
 
-/** @brief Cherche et affiche tous les mots dans le dictionnaire qui commencent par un préfixe donné.
-*   @param dico Pointeur vers le dictionnaire.
-*   @param debut_mot Préfixe des mots à chercher.
-*   @pre Le dictionnaire doit être initialisé.
-*   @post Tous les mots du dictionnaire qui commencent par le préfixe donné sont affichés.
-*/
-void chercherMotsPossibles(Dictionnaire* dico, char* debut_mot);
-
-/** @brief Trouve l'index du premier mot dans le dictionnaire qui commence par un préfixe donné.
-*   @param dico Pointeur vers le dictionnaire.
-*   @param debut_mot Préfixe des mots à chercher.
-*   @return L'index du premier mot dans le dictionnaire qui commence par le préfixe donné.
-*   @pre Le dictionnaire doit être initialisé.
-*/
-static int indexMot(const Dictionnaire* dico, const char* debut_mot);
-
-/** @brief Vérifie si un mot donné est présent dans le dictionnaire.
-*   @param dico Pointeur vers le dictionnaire.
-*   @param mot Mot à vérifier.
-*   @return 1 si le mot est présent dans le dictionnaire, 0 sinon.
-*   @pre Le dictionnaire doit être initialisé.
-*/
-int motExisteDansLeDico(Dictionnaire* dico, const char* mot);
-
-static int index_tauto(const char *debut_mot);
+/**
+ * @brief Indique si un mot appartient au dictionnaire (recherche séquentielle).
+ * Cette version sert de référence pour comparer les performances.
+ * @param[in] d Le dictionnaire.
+ * @param[in] mot Le mot recherché, en majuscules.
+ * @return 1 si le mot existe, 0 sinon.
+ * @pre Le dictionnaire a été chargé.
+ */
+int existeSequentiel(const Dictionnaire* d, const char* mot);
