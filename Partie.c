@@ -44,10 +44,17 @@ void jouerManche(Partie* partie, const Dictionnaire* dico) {
 
         // TODO : les robots (choix automatique), '?' et '!', passage en
         //        majuscule, saisie invalide.
-        char lettre;
-        if (scanf(" %c", &lettre) != 1) {
-            return;
-        }
+        //
+        //
+        //
+        //
+        // TODO : Changement ICI
+        char lettre = joueur->type == HUMAIN ? lettreSaisieHumain() : lettreSaisieRobot();
+        //if (scanf(" %c", &lettre) != 1) {
+            //return;
+        //}
+
+
         manche->mot[manche->longueur_mot] = lettre;
         manche->longueur_mot++;
         manche->mot[manche->longueur_mot] = '\0';

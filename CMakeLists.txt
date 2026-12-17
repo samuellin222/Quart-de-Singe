@@ -15,4 +15,5 @@ add_executable(Quart_de_Singe
         manche.h
         Partie.h
         Partie.c
-        manche.c)
+        manche.c
+        joueur.c)

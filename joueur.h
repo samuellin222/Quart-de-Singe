@@ -15,3 +15,6 @@ typedef struct {
     int numero;   ///< Numéro d'ordre du joueur (à partir de 1), tel qu'il est affiché.
     float quart;  ///< Quarts de singe récoltés (0.25 par quart : 0, 0.25, 0.5, ...).
 } Joueur;
+
+char lettreSaisieHumain();
+char lettreSaisieRobot();
