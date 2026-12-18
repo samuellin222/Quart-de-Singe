@@ -28,7 +28,7 @@ char lettreSaisieRobot(const Dictionnaire* dico, const char* mot) {
     }
     else {
         int index = indexDépartPrefixe(dico, mot);
-        // En soi on a déjà la Vérification mot == NULL, mais bon...
+        // En soi on a déjà la Vérification mot == NULL, mais bon... au cas où
         if (index == -1)
         {
             lettre = 'A' + rand() % 26;
