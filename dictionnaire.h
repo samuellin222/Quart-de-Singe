@@ -50,8 +50,23 @@ int existeDictionnaire(const Dictionnaire* d, const char* mot);
  */
 int existeSequentiel(const Dictionnaire* d, const char* mot);
 
+/** @brief Renvoie l'indice du premier mot commençant par un préfixe donné.
+ *  @param[in] d Le dictionnaire.
+ *  @param[in] prefixe Le préfixe recherché.
+ *  @return L'indice du premier mot correspondant, ou -1 si aucun mot ne commence par ce préfixe.
+ *  @pre Le dictionnaire a été chargé et ses mots sont triés par ordre alphabétique.
+ */
 int indexDépartPrefixe(const Dictionnaire* d, const char* prefixe);
 
+/**
+ * @brief Renvoie le nombre de mots commençant par un préfixe donné.
+ * @param[in] d Le dictionnaire.
+ * @param[in] prefixe Le préfixe recherché.
+ * @param[in] indexDepart L'indice de départ pour la recherche.
+ * @param[out] resultats Un tableau pour stocker les mots trouvés (vide au départ).
+ * @return Le nombre de mots trouvés.
+ * @pre Le dictionnaire a été chargé et ses mots sont triés par ordre alphabétique.
+ */
 int nbMotsPrefixe(const Dictionnaire* d, const char* prefixe, int indexDepart, const char** resultats);
 
 /**
