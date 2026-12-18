@@ -49,3 +49,23 @@ int existeDictionnaire(const Dictionnaire* d, const char* mot);
  * @pre Le dictionnaire a été chargé.
  */
 int existeSequentiel(const Dictionnaire* d, const char* mot);
+/**
+ * @brief Récupere la taille de dictionnaire, qui est le nombre de mots dans un dictionnaire.
+ * @param[in] d Le dictionnaire.
+ * @return La taille.
+ * @pre d doit être un pointeur valide.
+ */
+int taille(const Dictionnaire *d);
+/**
+ * @brief Récupère un pointeur constant vers un mot du dictionnaire.
+ *
+ * @param[in] d Le dictionnaire.
+ * @param[in] indice L'indice du mot à récupérer.
+ *
+ * @return Un pointeur constant vers le mot correspondant,
+ *         ou NULL si l'indice est invalide.
+ *
+ * @pre d doit être un pointeur valide.
+ * @pre indice doit être compris entre 0 et taille(d) - 1.
+ */
+const char* obtenir(const Dictionnaire *d, int indice);

@@ -49,6 +49,27 @@ int chargerDictionnaire(Dictionnaire* d, const char* fichier)
         if (strlen(stock_mots) >= MIN_LONGUEUR_MOT)
         {
             d->mots[i] = malloc((strlen(stock_mots) + 1) * sizeof(char));
+
+            // Si l'allocation échoue, on libére les allocations précédentes.
+            // Dans notre cas, si on ne libére pas les allocations précédentes,
+            //   techniquement ce programme ne provoquera pas une fuite mémoire,
+            //   mais c'est un bon pratique.
+            if (d->mots[i] == NULL)
+            {
+                for (int j = 0; j < i; j++)
+                {
+                    free(d->mots[j]);
+                }
+
+                free(d->mots);
+                fclose(fichier_dico);
+
+                d->mots = NULL;
+                d->nb_mots = 0;
+
+                return 0;
+            }
+
             strcpy(d->mots[i], stock_mots);
             i++;
         }
@@ -60,9 +81,9 @@ int chargerDictionnaire(Dictionnaire* d, const char* fichier)
 
 void libererDictionnaire(Dictionnaire* d)
 {
-    for (int i = 0; i < d->nb_mots; i++)
+    for (int i = 0; i < taille(d); i++)
     {
-        free(d->mots[i]);
+        free(obtenir(d, i));
     }
     free(d->mots);
 
@@ -72,9 +93,9 @@ void libererDictionnaire(Dictionnaire* d)
 
 int existeSequentiel(const Dictionnaire* d, const char* mot)
 {
-    for (int i = 0; i < d->nb_mots; i++)
+    for (int i = 0; i < taille(d); i++)
     {
-        if (strcmp(mot, d->mots[i]) == 0)
+        if (strcmp(mot, obtenir(d, i)) == 0)
         {
             return 1;
         }
@@ -85,12 +106,12 @@ int existeSequentiel(const Dictionnaire* d, const char* mot)
 int existeDictionnaire(const Dictionnaire* d, const char* mot)
 {
     int debut = 0;
-    int fin = d->nb_mots - 1;
+    int fin = taille(d) - 1;
 
     while (debut <= fin)
     {
         int moitie = (debut + fin) / 2;
-        int cmp = strcmp(mot, d->mots[moitie]);
+        int cmp = strcmp(mot, obtenir(d, moitie));
 
         if (cmp == 0)
         {
@@ -106,4 +127,16 @@ int existeDictionnaire(const Dictionnaire* d, const char* mot)
         }
     }
     return 0;
+}
+
+int taille(const Dictionnaire *d) {
+    return d->nb_mots;
+}
+
+const char* obtenir(const Dictionnaire *d, int indice) {
+    if (indice < 0 || indice >= taille(d)) {
+        return NULL;
+    }
+
+    return d->mots[indice];
 }
