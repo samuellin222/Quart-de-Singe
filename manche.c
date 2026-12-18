@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <time.h>
 #include <string.h>
 
 #include "constants.h"
@@ -52,6 +53,8 @@ int main(int argc, char* argv[]) {
         fprintf(stderr, "Impossible de charger le dictionnaire %s\n", FICHIER_DICO);
         return EXIT_FAILURE;
     }
+
+    srand(time(NULL));
 
     Partie partie;
     initPartie(&partie, argv[1]);

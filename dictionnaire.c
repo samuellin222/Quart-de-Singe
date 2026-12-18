@@ -5,9 +5,7 @@
 #include "constants.h"
 #include "dictionnaire.h"
 
-#ifdef _MSC_VER
 #pragma warning(disable : 4996) // pour fscanf et strcpy
-#endif
 
 int chargerDictionnaire(Dictionnaire* d, const char* fichier)
 {
@@ -129,11 +127,75 @@ int existeDictionnaire(const Dictionnaire* d, const char* mot)
     return 0;
 }
 
+int indexDépartPrefixe(const Dictionnaire* d, const char* prefixe)
+{
+    int debut = 0;
+    int fin = taille(d) - 1;
+    int longueur = strlen(prefixe);
+
+    while (debut <= fin)
+    {
+        int moitie = (debut + fin) / 2;
+
+        int cmp = strncmp(obtenir(d, moitie), prefixe, longueur);
+
+        if (cmp < 0)
+        {
+            debut = moitie + 1;
+        }
+        else
+        {
+            fin = moitie - 1;
+        }
+    }
+
+    // Vérifier que le mot trouvé commence réellement par le préfixe.
+    if (debut < taille(d) &&
+        strncmp(obtenir(d, debut), prefixe, longueur) == 0)
+    {
+        return debut;
+    }
+
+    return -1;
+}
+
+int nbMotsPrefixe(const Dictionnaire* d, const char* prefixe,
+                       int indexDepart, const char** resultats)
+{
+    if (indexDepart < 0 || indexDepart >= taille(d))
+    {
+        return 0;
+    }
+
+    int compteur = 0;
+    int longueur = strlen(prefixe);
+
+    for (int i = indexDepart; i < taille(d); i++)
+    {
+        const char* mot = obtenir(d, i);
+
+        if (strncmp(mot, prefixe, longueur) == 0)
+        {
+            resultats[compteur] = mot;
+            compteur++;
+        }
+        else
+        {
+            // Les mots sont triés alphabétiquement.
+            // On peut arrêter dès que le préfixe ne correspond plus.
+            break;
+        }
+    }
+
+
+    return compteur;
+}
+
 int taille(const Dictionnaire *d) {
     return d->nb_mots;
 }
 
-const char* obtenir(const Dictionnaire *d, int indice) {
+const char* obtenir(const Dictionnaire *d, int indice){
     if (indice < 0 || indice >= taille(d)) {
         return NULL;
     }

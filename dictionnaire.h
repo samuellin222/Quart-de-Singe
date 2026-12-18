@@ -49,6 +49,11 @@ int existeDictionnaire(const Dictionnaire* d, const char* mot);
  * @pre Le dictionnaire a été chargé.
  */
 int existeSequentiel(const Dictionnaire* d, const char* mot);
+
+int indexDépartPrefixe(const Dictionnaire* d, const char* prefixe);
+
+int nbMotsPrefixe(const Dictionnaire* d, const char* prefixe, int indexDepart, const char** resultats);
+
 /**
  * @brief Récupere la taille de dictionnaire, qui est le nombre de mots dans un dictionnaire.
  * @param[in] d Le dictionnaire.

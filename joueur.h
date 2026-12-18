@@ -1,6 +1,7 @@
 /** @file joueur.h
 *  @brief Définit la structure qui représente un joueur.
  */
+#include "dictionnaire.h"
 #pragma once
 
 /** @brief Nature d'un joueur. */
@@ -17,4 +18,4 @@ typedef struct {
 } Joueur;
 
 char lettreSaisieHumain();
-char lettreSaisieRobot();
+char lettreSaisieRobot(const Dictionnaire* dico, const char* mot);

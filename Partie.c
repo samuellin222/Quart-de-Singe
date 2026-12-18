@@ -49,7 +49,7 @@ void jouerManche(Partie* partie, const Dictionnaire* dico) {
         //
         //
         // TODO : Changement ICI
-        char lettre = joueur->type == HUMAIN ? lettreSaisieHumain() : lettreSaisieRobot();
+        char lettre = joueur->type == HUMAIN ? lettreSaisieHumain() : lettreSaisieRobot(dico, manche->mot);
         //if (scanf(" %c", &lettre) != 1) {
             //return;
         //}
